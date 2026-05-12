@@ -7,7 +7,7 @@ import {
   setFavoriteKeys,
 } from "../utils/favoritesStorage";
 
-const IMAGE_BASE = "http://ashtonhiggs.alwaysdata.net/static/images/";
+const IMAGE_BASE = "https://ashtonhiggs.alwaysdata.net/static/images/";
 
 const Favorites = () => {
   const navigate = useNavigate();
@@ -25,7 +25,7 @@ const Favorites = () => {
       setLoading("Please wait...");
       try {
         const response = await axios.get(
-          "http://ashtonhiggs.alwaysdata.net/api/getproducts"
+          "https://ashtonhiggs.alwaysdata.net/api/getproducts"
         );
         setProducts(Array.isArray(response.data) ? response.data : []);
         setLoading("");

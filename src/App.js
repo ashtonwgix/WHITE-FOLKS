@@ -20,34 +20,34 @@ function App() {
   return (
     <BrowserRouter>
 
-    <div className="App">
-      {/* navbar goes here  */}
-    <Navbar />
-      <header className="App-header">
-      <h1 className='text-warning'>Welcome to White Folks</h1>
-      </header>
-      {/* link are here  */}
-     
-     {/* nav route goes here  */}
-     <nav>
-      <Routes>
-        <Route path="/" element={<Getproducts/>}/>
-        <Route path="/hero" element={<Hero/>}/>
-        <Route path="/signin" element={<Signin/>}/>
-        <Route path="/signup" element={<Signup/>}/>
-        <Route path="/addproducts" element={<Addproducts/>}/>
-        <Route path="/makepayment" element={<Mpesapament/>}/>
-        <Route path="/favorites" element={<Favorites/>}/>
-        <Route path="/admin" element={<AdminDashboard/>}/>
+      <div className="App">
+        {/* navbar goes here  */}
+        <Navbar />
+        <header className="App-header">
+          <h1 className='text-warning'>Welcome to White Folks</h1>
+        </header>
+        {/* link are here  */}
 
-      </Routes>
+        {/* nav route goes here  */}
+        <nav>
+          <Routes>
+            <Route path="/" element={<Getproducts />} />
+            <Route path="/hero" element={<Hero />} />
+            <Route path="/signin" element={<Signin />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/addproducts" element={<Addproducts />} />
+            <Route path="/makepayment" element={<Mpesapament />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/admin" element={<AdminDashboard />} />
 
-     </nav>
+          </Routes>
 
-    <Chatbot />
+        </nav>
+
+        <Chatbot />
 
 
-    </div>
+      </div>
     </BrowserRouter>
   );
 }
