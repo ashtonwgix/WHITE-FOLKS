@@ -2,8 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { canUseAdminDashboard } from "../utils/adminAuth";
-
-const IMAGE_BASE = "https://ashtonhiggs.alwaysdata.net/static/images/";
+import { API_URL, IMAGE_BASE } from "../utils/api";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -24,7 +23,7 @@ const AdminDashboard = () => {
       setLoading("Loading catalog…");
       try {
         const response = await axios.get(
-          "https://ashtonhiggs.alwaysdata.net/api/getproducts"
+          `${API_URL}/getproducts`
         );
         setProducts(Array.isArray(response.data) ? response.data : []);
         setLoading("");

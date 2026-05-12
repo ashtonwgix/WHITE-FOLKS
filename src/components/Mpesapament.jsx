@@ -1,9 +1,10 @@
 import axios from 'axios'
 import React, { useState } from 'react'
 import { useLocation } from "react-router-dom"
+import { API_URL, IMAGE_BASE } from "../utils/api"
 const Mpesapament = () => {
     const { singleproduct } = useLocation().state || {}
-    const imagepath = "http://ashtonhiggs.alwaysdata.net/static/images/"
+    const imagepath = IMAGE_BASE
 
     // declare your states here 
     const [phone, setPhone] = useState("")
@@ -22,7 +23,7 @@ const Mpesapament = () => {
         formdata.append("phone", phone)
         formdata.append("amount", singleproduct.product_cost)
         try {
-            const response = await axios.post("http://ashtonhiggs.alwaysdata.net/api/mpesa_payment", formdata)
+            const response = await axios.post(`${API_URL}/mpesa_payment`, formdata)
             setSuccess(response.data.message)
             setLoading("")
         } catch (error) {

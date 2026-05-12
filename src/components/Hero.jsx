@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
+import { API_URL } from "../utils/api"
 
 
 
@@ -23,7 +24,7 @@ const Hero = () => {
         const formdata = new FormData()
 
         try {
-            const response = await axios.post("http://higgs.alwaysdata.net/api/signin", formdata)
+            const response = await axios.post(`${API_URL}/signin`, formdata)
             setSuccess(response.data.message)
             setLoading("")
 

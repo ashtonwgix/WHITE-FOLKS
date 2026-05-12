@@ -1,6 +1,7 @@
 import axios from "axios"
 import { useNavigate } from "react-router-dom"
 import React,{useState} from "react"
+import { API_URL } from "../utils/api"
 
 
 const Addproducts =()=>{
@@ -27,7 +28,7 @@ const Addproducts =()=>{
         formdata.append("product_photo" , product_photo)
 
         try{
-            const response =await axios.post("http://ashtonhiggs.alwaysdata.net/api/addproducts",formdata)
+            const response =await axios.post(`${API_URL}/addproducts`,formdata)
             setSuccess(response.data.message)
             setLoading("")
 

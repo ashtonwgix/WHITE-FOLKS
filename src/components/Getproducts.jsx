@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom"
 import Carousel from "./Carousel";
 import Footer from "./Footer";
 import { isFavorite, toggleFavorite } from "../utils/favoritesStorage";
+import { API_URL, IMAGE_BASE } from "../utils/api";
 
 const Getproducts = () => {
     let navigate = useNavigate();
@@ -33,7 +34,7 @@ const Getproducts = () => {
     const Getproducts = async () => {
         setLoading("Please wait...")
         try {
-            const response = await axios.get("https://ashtonhiggs.alwaysdata.net/api/getproducts")
+            const response = await axios.get(`${API_URL}/getproducts`)
             setProducts(response.data)
             setLoading("")
         } catch (error) {
@@ -51,7 +52,7 @@ const Getproducts = () => {
         setUser(JSON.parse(localStorage.getItem("user") || "null"))
     }, [location.pathname])
 
-    const imagepath = "https://ashtonhiggs.alwaysdata.net/static/images/"
+    const imagepath = IMAGE_BASE
 
     const handleFavoriteClick = (e, singleproduct) => {
         e.stopPropagation()

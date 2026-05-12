@@ -2,6 +2,7 @@
 import axios from 'axios'
 import React, {useState} from 'react'
 import { Link, useNavigate } from "react-router-dom"
+import { API_URL } from "../utils/api"
 
 
 const Signin=()=>{
@@ -25,7 +26,7 @@ const Signin=()=>{
     formdata.append("password" , password)
 
     try{
-        const response = await axios.post ("https://ashtonhiggs.alwaysdata.net/api/signin" , formdata)
+        const response = await axios.post (`${API_URL}/signin` , formdata)
         setSuccess(response.data.message)
         setLoading("")
         // if login/signin is successful we save user to local storage 
